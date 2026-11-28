@@ -41,7 +41,7 @@ export type Project = {
 
 export const groups: { label: string; slugs: string[] }[] = [
   { label: "At Infinity Ward", slugs: ["quadrupeds", "vehicles", "battle-chatter", "foot-phase"] },
-  { label: "Prototypes", slugs: ["card-companion", "dancing-leg"] },
+  { label: "Prototypes", slugs: ["card-companion", "dancing-leg", "faces-in-the-mountains"] },
   { label: "Research", slugs: ["steerable-images", "lyric-rnns"] },
   { label: "Art", slugs: ["art"] },
 ];
@@ -411,6 +411,111 @@ export const projects: Project[] = [
         label: "Built with",
         text: "Python, NumPy and SciPy, and motion matching (searching recorded motion for the closest match).",
       },
+    ],
+  },
+  {
+    slug: "faces-in-the-mountains",
+    tags: ["Python", "OpenCV", "YOLOv8"],
+    name: "Faces in the mountains",
+    desc: "Finding faces in nature",
+    kind: "Personal project / Computer vision / 2026",
+    lede: "I built a program that searches nature photos for faces hiding in cliffs, rocks and clouds, the kind you glimpse in a mountainside for a second while driving.",
+    hero: {
+      media: {
+        type: "image",
+        src: "/portfolio/faces/hero-sandstone.jpg",
+        alt: "A red sandstone rock formation against a cloudy sky, with a pink box around its upper left edge, where the rock forms the profile of a face looking left",
+        width: 1600,
+        height: 1160,
+      },
+      caption:
+        "One of its finds: inside the pink box, the edge of the rock against the sky makes a face in profile, with a brow, a nose and lips, looking left.",
+    },
+    rows: [
+      {
+        label: "Where it started",
+        text: "I live in LA and drive a lot. Every so often a mountainside lines up against the sky and I see a face, or the silhouette of someone standing on the ridge. A few seconds later the angle changes and it's just rock again. Perspective is everything: from one angle you see a face, from the next something else. Psychologists call this pareidolia, the brain's habit of finding faces in things that don't have them. I wanted to know if I could build something that finds these faces the way my brain does on its own.",
+        figure: {
+          media: {
+            type: "image",
+            src: "/portfolio/faces/finds.jpg",
+            alt: "Six nature photos in a grid, each with a pink box around a face-like shape: a head on top of a rock pillar, rock profiles against the sky, a sea stack, a limestone cliff with two hollows like eyes, and a cumulus cloud",
+            width: 1584,
+            height: 1052,
+          },
+          caption: "Six more of its finds in real nature photos. Each pink box is where the model saw a face.",
+        },
+      },
+      {
+        label: "The first try",
+        text: "I started with classic face detectors, the kind built into cameras, which look for a simple pattern of light and dark: two dark patches over a third. I ran them loosely over blurred and tilted copies of each photo and counted how often they agreed. They found plenty of \"faces,\" but almost none a person would point at. Pareidolia isn't three dark spots. It's a whole impression, and these detectors weren't built to have one.",
+      },
+      {
+        label: "Learning from people",
+        text: "So I trained a small object detector (YOLOv8, a fast network that draws boxes around things it recognizes) on Faces in Things, a dataset from MIT of about 4,500 photos where people drew boxes around the faces they saw in everyday objects. On 200 photos it had never seen, it found 61% of the faces people had marked, against 8% for the classic detectors, 69% of its finds were real instead of 32%, and it ran about 30 times faster.",
+      },
+      {
+        label: "Then it fell for statues",
+        text: "Its most confident finds in nature turned out to be carvings, sculptures and real animals. The reason was in the data: MIT labeled every face as accidental or designed, and 1,989 of them were designed, like a carved pumpkin. The model had learned that a face someone made on purpose counts. I retrained it on only the 2,524 accidental faces, and added filters that drop real people, animals, and anything with the long straight edges of something human-made.",
+        figure: {
+          media: {
+            type: "image",
+            src: "/portfolio/faces/first-model-favorites.jpg",
+            alt: "Four photos with pink boxes: a face carved into a cliff, a sculpted troll face, a dog, and a squirrel",
+            width: 1636,
+            height: 400,
+          },
+          caption: "The first model's favorite \"faces\": a carving, a sculpture, a dog and a squirrel. All real faces, none of them accidental.",
+        },
+      },
+      {
+        label: "Teaching it my eye",
+        text: "MIT's photos are mostly everyday objects, not landscapes, so I built a loop to teach the model what I see outdoors. A scanner pulls nature photos from Pixabay and Wikimedia Commons and runs the model on each one. Then I go through every find in a small tagging app and answer: face, or not a face. My answers retrain the model, and I test it on photos of mine that it never trained on. Over two rounds I judged 812 finds from 3,131 photos.",
+        figure: {
+          media: {
+            type: "image",
+            src: "/portfolio/faces/tagging-app.jpg",
+            alt: "The tagging app: a limestone cliff with a dashed pink box around two dark hollows like eyes, buttons for Face and Not a face, and the whole photo beside it",
+            width: 900,
+            height: 684,
+          },
+          caption: "My tagging app. The model's guess is in the pink box, and I answer with one key: face or not a face.",
+        },
+      },
+      {
+        label: "What changed",
+        text: "On 108 photos held back for testing, the retrained model flagged 7% of the finds I had rejected, down from 35%, while keeping the same share of the faces I had accepted. It also ranked my real faces above my rejects far more reliably (0.78 against 0.57, where 0.5 is a coin flip). That test set held only 8 faces I had marked as real, so I treat the numbers as a direction, not a final score.",
+        figure: {
+          media: {
+            type: "image",
+            src: "/portfolio/faces/results.svg",
+            alt: "Chart: the classic detector found 8% of faces and the trained model 61%; finds that were real rose from 32% to 69%; after learning from my judgments, rejects still flagged fell from 35% to 7%, photos flagged fell from 42 to 13, and ranking quality rose from 0.57 to 0.78",
+            width: 1600,
+            height: 900,
+          },
+          caption: "Top: classic detector against the trained model. Bottom: before and after learning from my judgments. Pink is the newer version.",
+        },
+      },
+      {
+        label: "Honest limits",
+        text: "Silhouettes, half of my original idea, are still unsolved. I tried matching rock outlines against head, neck and shoulder shapes, but I accepted only 2 of the 161 figures it suggested, so that part is switched off until it gets the same learn-from-people approach the faces did. The face model also still misses many of the head-on-a-rock-pillar shapes I see often.",
+      },
+      {
+        label: "Next",
+        text: "On the road these faces exist for a few seconds, from one angle. The next step is dashcam footage: running the model on every frame of a drive to catch faces that appear briefly and vanish, which is closer to what I actually experience than a still photo.",
+      },
+      {
+        label: "How I built it",
+        text: "I built this with Claude as a coding partner. I came up with the idea, set the direction, made the design and data calls, and did all of the judging; Claude wrote most of the code.",
+      },
+      {
+        label: "Built with",
+        text: "Python, OpenCV, YOLOv8 trained with PyTorch, and MIT's Faces in Things dataset (Hamilton et al., ECCV 2024). Photos from Pixabay and Wikimedia Commons; the cloud is by Dmitry Makeev (CC BY-SA 4.0).",
+      },
+    ],
+    links: [
+      { label: "Open the interactive version", href: "/portfolio/faces-in-the-mountains.html" },
+      { label: "MIT's Faces in Things dataset", href: "https://github.com/mhamilton723/FacesInThings" },
     ],
   },
   {
