@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect width="1600" height="900" fill="#ffffff"/>
+<style>text{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;fill:#1f1f1f}.h{font-size:30px;fill:#555}.l{font-size:30px}.v{font-size:28px}.o{fill:#8a8a8a}</style>
+<text class="h" x="140" y="110">Classic detector vs trained model, 200 held-out photos</text>
+<text class="l" x="140" y="210">Real faces found</text>
+<line x1="640" y1="200" x2="1460" y2="200" stroke="#e2e2e2" stroke-width="2"/>
+<line x1="706" y1="200" x2="1140" y2="200" stroke="#f72585" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="706" cy="200" r="15" fill="#a3a3a3"/><circle cx="1140" cy="200" r="15" fill="#f72585"/>
+<text class="v o" x="678" y="210" text-anchor="end">8%</text>
+<text class="v" x="1168" y="210" text-anchor="start">61%</text>
+<text class="l" x="140" y="305">Finds that were real</text>
+<line x1="640" y1="295" x2="1460" y2="295" stroke="#e2e2e2" stroke-width="2"/>
+<line x1="902" y1="295" x2="1206" y2="295" stroke="#f72585" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="902" cy="295" r="15" fill="#a3a3a3"/><circle cx="1206" cy="295" r="15" fill="#f72585"/>
+<text class="v o" x="874" y="305" text-anchor="end">32%</text>
+<text class="v" x="1234" y="305" text-anchor="start">69%</text>
+<text class="h" x="140" y="420">Before vs after my judgments, 108 held-out photos</text>
+<text class="l" x="140" y="520">My rejects still flagged</text>
+<line x1="640" y1="510" x2="1460" y2="510" stroke="#e2e2e2" stroke-width="2"/>
+<line x1="697" y1="510" x2="927" y2="510" stroke="#f72585" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="927" cy="510" r="15" fill="#a3a3a3"/><circle cx="697" cy="510" r="15" fill="#f72585"/>
+<text class="v o" x="955" y="520" text-anchor="start">35%</text>
+<text class="v" x="669" y="520" text-anchor="end">7%</text>
+<text class="l" x="140" y="615">Photos flagged at all</text>
+<line x1="640" y1="605" x2="1460" y2="605" stroke="#e2e2e2" stroke-width="2"/>
+<line x1="739" y1="605" x2="959" y2="605" stroke="#f72585" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="959" cy="605" r="15" fill="#a3a3a3"/><circle cx="739" cy="605" r="15" fill="#f72585"/>
+<text class="v o" x="987" y="615" text-anchor="start">42</text>
+<text class="v" x="711" y="615" text-anchor="end">13</text>
+<text class="l" x="140" y="710">Ranking my faces above my rejects</text>
+<line x1="640" y1="700" x2="1460" y2="700" stroke="#e2e2e2" stroke-width="2"/>
+<line x1="1107" y1="700" x2="1280" y2="700" stroke="#f72585" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<circle cx="1107" cy="700" r="15" fill="#a3a3a3"/><circle cx="1280" cy="700" r="15" fill="#f72585"/>
+<text class="v o" x="1079" y="710" text-anchor="end">0.57</text>
+<text class="v" x="1308" y="710" text-anchor="start">0.78</text>
+<circle cx="150" cy="840" r="12" fill="#a3a3a3"/><text class="v o" x="175" y="850">before</text>
+<circle cx="340" cy="840" r="12" fill="#f72585"/><text class="v" x="365" y="850">after</text>
+</svg>

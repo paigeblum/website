@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faces in the Mountains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE  personal project, hushed and a little wistful, then the work told plainly
+   IDEA   a naturalist's plates of real finds, opening on one face seen against the sky
+   PICTURE a real find: a sandstone profile against the sky, with the model's box
+   COLOUR dusk: plum-black ground, warm sunset coral, ridge violets, the detector's magenta box as the accent
+   TYPE   Familjen Grotesk for headings, Inter for text
+   LAYOUT title beside the real find on top; then a plate grid of finds; then the story in two columns */
+:root{color-scheme:dark;--bg:#1a1422;--panel:#241c2e;--ink:#f4ede7;--soft:#c9bccb;--muted:#9a8ca0;--line:#3a2f45;--accent:#ff4fb8;--sun:#f3925f;--old:#8b7f94}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,74px);font-weight:700}
+h2{font-size:clamp(26px,3.3vw,38px);font-weight:600;margin-bottom:14px}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:end;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 0}
+.hero h1{color:var(--ink)}
+.hero .title p{font-size:clamp(17px,1.8vw,21px);color:var(--soft);max-width:30ch;margin-top:16px}
+.byline{font-size:14px;color:var(--sun);margin-top:8px}
+.heroimg{margin:0}
+.heroimg figcaption{font-size:13.5px;color:var(--muted);padding-top:10px}
+.heroimg figcaption a{color:var(--soft)}
+.pic.wide{aspect-ratio:1600/1160}
+@media(max-width:760px){.hero{grid-template-columns:1fr;align-items:start}}
+.lede{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:start}
+.lede .big{font-family:"Familjen Grotesk",Inter,sans-serif;font-size:clamp(22px,2.4vw,29px);line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.figs div{background:var(--panel);padding:16px 18px}
+.figs b{display:block;font-family:"Familjen Grotesk",Inter,sans-serif;font-size:clamp(28px,3.4vw,40px);line-height:1.05;white-space:nowrap}
+.figs span{font-size:14px;color:var(--soft)}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.ghead p{color:var(--soft);margin:6px 0 0}
+.toggle{font:600 15px Inter,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--accent);border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer}
+.toggle:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.toggle:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.plate{margin:0}
+.pic{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#000}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.box{position:absolute;border:2.5px solid var(--accent);border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.35);transition:opacity .35s}
+.hide .box{opacity:0}
+.plate figcaption{font-size:13.5px;color:var(--soft);padding-top:8px;line-height:1.4}
+.plate figcaption b{color:var(--ink);font-weight:600}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.story+.story{margin-top:clamp(48px,6vw,88px)}
+.story.flip>:first-child{order:2}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.panel h3{margin-bottom:4px}
+.panel .sub{font-size:14px;color:var(--muted);margin-bottom:16px}
+.db{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr);gap:10px 14px;align-items:center;font-size:14.5px}
+.track{position:relative;height:30px;margin-inline:3.6em}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.seg{position:absolute;top:calc(50% - 2px);height:4px;border-radius:2px;background:color-mix(in srgb,var(--accent) 55%,transparent)}
+.dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
+.dot.o{background:var(--old)}.dot.n{background:var(--accent)}
+.val{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.val.l{padding-right:13px}.val.r{padding-left:13px}.val.o{color:var(--muted)}
+.key{display:flex;gap:18px;font-size:13px;color:var(--soft);margin-top:14px;flex-wrap:wrap}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.junk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.junk .pic{border-radius:8px}
+.junk figcaption{font-size:13px;color:var(--soft);padding-top:6px}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0 8px;font-size:13px;font-weight:600}
+.split div{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.loop div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--soft);position:relative}
+.loop b{display:block;color:var(--ink);font-size:15px}
+.loop div:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:8px;height:8px;border-top:2px solid var(--sun);border-right:2px solid var(--sun);transform:translateY(-50%) rotate(45deg);z-index:1}
+.shot{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
+.note{font-size:14px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.cols h3{margin-bottom:8px}
+.cols p{font-size:15.5px;color:var(--soft)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px;padding:0;list-style:none}
+.stack li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--soft)}
+.credits{columns:2 320px;column-gap:40px;font-size:13.5px;color:var(--muted);padding-left:18px}
+.credits li{break-inside:avoid;margin-bottom:6px}
+.credits a{color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+@media(max-width:760px){.lede,.story{grid-template-columns:1fr}.story.flip>:first-child{order:0}.junk{grid-template-columns:repeat(2,minmax(0,1fr))}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop div:nth-child(2)::after{display:none}.cap{display:none}}
+@media(max-width:480px){.hero{min-height:420px}.db{grid-template-columns:1fr;gap:2px}.db .track{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.box{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="title">
+    <h1>Faces in the Mountains</h1>
+    <div class="byline">Paige Blum · personal project, 2026</div>
+    <p>Driving around LA, I'd catch a face in a ridgeline for a second. Then the angle changed and it was gone.</p>
+  </div>
+  <figure class="heroimg">
+    <div class="pic wide"><img src="/portfolio/faces/hero-sandstone-plain.jpg" alt="A red sandstone rock formation against a cloudy sky; its upper left edge forms the profile of a face looking left" width="1600" height="1160"><span class="box" style="left:23.5%;top:12.2%;width:17.6%;height:32.6%"></span></div>
+    <figcaption>One of its finds: the edge of the rock against the sky makes a face in profile, with a brow, a nose and lips. <a href="https://pixabay.com/photos/badami-rocks-sandstone-craggy-284622/">Photo: sarangib, Pixabay</a></figcaption>
+  </figure>
+</header>
+
+<section class="band"><div class="wrap lede">
+  <div>
+    <p class="big">I drive a lot. Every so often a mountainside lines up against the sky and a face appears, or a silhouette of someone standing on the ridge. A few seconds later the perspective shifts and it's just rock again.</p>
+    <p>Perspective is everything: from one angle you see a face, from the next something else entirely. Psychologists call this pareidolia, the brain's habit of finding faces in things that don't have them. I wanted to know if I could build something that finds these faces the way my brain does on its own.</p>
+  </div>
+  <div class="figs" aria-label="Project in numbers">
+    <div><b>3,131</b><span>nature photos scanned</span></div>
+    <div><b>812</b><span>finds I judged by hand</span></div>
+    <div><b>35% → 7%</b><span>bad finds, before and after learning from my judgments</span></div>
+    <div><b>8% → 61%</b><span>real faces found, classic detector vs trained model</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="ghead">
+    <div><h2>What else it found</h2><p>Real photos, cropped to the find. Try spotting each face before the box gives it away.</p></div>
+    <button class="toggle" id="tog" aria-pressed="false">Hide the boxes</button>
+  </div>
+  <div class="plates" id="plates"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="story">
+    <div>
+      <h2>Off-the-shelf face detectors don't see what we see</h2>
+      <p>I started with classic face detectors, the kind built into cameras. They look for a simple pattern of light and dark: two dark patches over a third. I ran them loosely across blurred and tilted copies of each photo and counted how often they agreed.</p>
+      <p>It found plenty of "faces," but almost none a person would point at. Pareidolia isn't three dark spots. It's a whole impression, and these detectors weren't built to have one.</p>
+    </div>
+    <div class="panel">
+      <h3>Learning from 4,500 human judgments</h3>
+      <div class="sub">Tested on 200 photos neither detector had seen, against faces people had drawn boxes around</div>
+      <div class="db" id="db1"></div>
+      <div class="key"><span><i style="background:var(--old)"></i>Classic detector</span><span><i style="background:var(--accent)"></i>Trained model</span><span>Speed: 4.5 s → 0.15 s per photo</span></div>
+    </div>
+  </div>
+
+  <div class="story flip">
+    <div>
+      <h2>Then it fell for statues</h2>
+      <p>So I trained a small detector (YOLOv8) on MIT's <a href="https://github.com/mhamilton723/FacesInThings">Faces in Things</a> dataset, about 4,500 photos where people boxed the faces they saw in everyday objects. It was far better. But its most confident finds in nature were carvings, sculptures and real animals.</p>
+      <p>The reason was in the data: MIT labeled every face as accidental or designed, and 44% were designed. The model had learned that a carved face counts. I retrained on only the 2,524 accidental faces.</p>
+    </div>
+    <div class="panel">
+      <h3>The first model's favorite "faces"</h3>
+      <div class="sub">Its most confident finds, with how sure it was</div>
+      <div class="junk" id="junk"></div>
+      <div class="split" aria-label="MIT dataset: 2,524 accidental faces, 1,989 designed">
+        <div style="flex:2524;background:#3c2f47">2,524 accidental</div>
+        <div style="flex:1989;background:color-mix(in srgb,var(--accent) 40%,#3c2f47)">1,989 designed</div>
+      </div>
+      <div class="note">MIT's labels, which I used to drop the designed faces</div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div>
+      <h2>Then I taught it my own eye</h2>
+      <p>MIT's photos are mostly everyday objects, not landscapes, so I built a loop to teach it what I see outdoors. A scanner pulls nature photos from Pixabay and Wikimedia Commons, runs the model, and filters out real people, animals and anything with long straight human-made edges. Then I go through every find in a small tagging app: face, or not a face.</p>
+      <p>Each round, my answers retrain the model, and I test it on photos of mine it never trained on. After two rounds and 812 judgments, it flags a fifth as many bad finds.</p>
+    </div>
+    <div class="panel">
+      <div class="loop" aria-label="The loop: scan, tag, retrain, test">
+        <div><b>Scan</b>pull photos, run the model</div>
+        <div><b>Tag</b>I mark face or not</div>
+        <div><b>Retrain</b>learn from my answers</div>
+        <div><b>Test</b>on photos it never saw</div>
+      </div>
+      <img class="shot" src="/portfolio/faces/tagging-app.jpg" alt="The tagging app: a limestone cliff with a pink box around two hollows like eyes, buttons for Face and Not a face" loading="lazy">
+      <div class="db" id="db2" style="margin-top:18px"></div>
+      <div class="key"><span><i style="background:var(--old)"></i>Before my judgments</span><span><i style="background:var(--accent)"></i>After</span></div>
+      <p class="note" style="margin:10px 0 0">Tested on 108 held-out photos with 8 faces I'd marked as real, a small test set, so treat these as directional.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h3>Silhouettes are still unsolved</h3>
+      <p>Half my inspiration was figures standing on ridgelines. I tried matching rock outlines against head, neck and shoulder shapes, but I accepted only 2 of 161 figures it suggested. It's switched off for now; it needs the same learn-from-people approach the faces got.</p>
+    </div>
+    <div>
+      <h3>Next: perspective</h3>
+      <p>On the road, these faces exist for a few seconds from one angle. The natural next step is dashcam footage: run the model on every frame of a drive and catch faces that appear briefly and vanish, which is closer to what I actually experience than a still photo.</p>
+    </div>
+    <div>
+      <h3>What it still misses</h3>
+      <p>It finds faces with eyes and a mouth well, and profiles against the sky sometimes. It still misses many of the "head on a rock pillar" shapes I see often. More of my answers, plus boxes drawn around faces it missed, are the next improvement.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How it was made</h2>
+  <ul class="stack"><li>Python</li><li>OpenCV</li><li>YOLOv8 (Ultralytics)</li><li>PyTorch</li><li>ONNX</li><li>SQLite</li><li>Pixabay and Wikimedia APIs</li></ul>
+  <p>I built this with Claude as a coding partner: I set the direction, made the design and data calls, and did all of the judging; Claude wrote most of the code. The trained model runs on a laptop with OpenCV alone, at about a sixth of a second per photo.</p>
+  <p class="note">Face dataset: M. Hamilton, S. Stent, V. DuTell et al., "Seeing Faces in Things: A Model and Dataset for Pareidolia," ECCV 2024. Real-object filter: YOLOv5n pretrained on COCO.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <h3 style="margin-bottom:12px">Photo credits</h3>
+  <ol class="credits" id="credits"></ol>
+  <p class="note" style="margin-top:12px"><a href="/portfolio/faces-in-the-mountains">Back to the portfolio</a></p>
+  <p class="note">All photos cropped. Pixabay photos under the <a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a>.</p>
+</div></footer>
+
+<script>
+{
+const finds = [
+  {f:"find9.jpg", b:[30.3,12.1,39.4,45.5], s:0.30, t:"Fairy chimney, Cappadocia", c:"djoanis", l:"Pixabay", u:"https://pixabay.com/photos/turkey-fairy-chimney-cappadocia-791897/"},
+  {f:"find2.jpg", b:[34.0,27.4,35.8,45.5], s:0.22, t:"Hoodoo, Bryce Canyon", c:"oskaline", l:"Pixabay", u:"https://pixabay.com/photos/bryce-canyon-usa-nature-64042/"},
+  {f:"find5.jpg", b:[20.5,19.1,28.6,45.5], s:0.36, t:"Rock outcrop", c:"makamuki0", l:"Pixabay", u:"https://pixabay.com/photos/stone-mountain-darling-pine-965051/"},
+  {f:"find6.jpg", b:[33.3,27.3,33.5,45.5], s:0.29, t:"Sea stack", c:"dimitrisvetsikas1969", l:"Pixabay", u:"https://pixabay.com/photos/cliff-coast-sea-ocean-water-waves-5676941/"},
+  {f:"find7.jpg", b:[23.7,26.6,49.9,46.9], s:0.34, t:"Limestone cliff", c:"VeleMarinkovic", l:"Pixabay", u:"https://pixabay.com/photos/rock-cliff-stone-face-nature-face-4548487/"},
+  {f:"find8.jpg", b:[36.8,17.2,26.4,45.5], s:0.28, t:"Cumulus cloud", c:"Dmitry Makeev", l:"CC BY-SA 4.0", lu:"https://creativecommons.org/licenses/by-sa/4.0/", u:"https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_Russia._img_058.jpg"}
+];
+const junk = [
+  {f:"junk1.jpg", b:[23.7,2.4,52.6,50.2], s:0.69, w:"Carved", c:"falco", l:"Pixabay", u:"https://pixabay.com/photos/danube-flow-serbia-landscape-rock-2506984/"},
+  {f:"junk2.jpg", b:[24.4,23.7,51.4,52.7], s:0.69, w:"Sculpted", c:"ImaArtist", l:"Pixabay", u:"https://pixabay.com/photos/statue-sea-fantasy-fog-composing-4710919/"},
+  {f:"junk3.jpg", b:[24.3,12.1,51.5,72.6], s:0.66, w:"A real dog", c:"rayemond", l:"Pixabay", u:"https://pixabay.com/photos/doberman-dog-dobermann-seaside-770491/"},
+  {f:"junk4.jpg", b:[25.8,23.7,48.5,52.7], s:0.61, w:"A real squirrel", c:"Pexels", l:"Pixabay", u:"https://pixabay.com/photos/squirrel-tree-rodent-foraging-1842152/"}
+];
+const esc = v => String(v).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const pct = n => Math.round(n * 100) + "%";
+const box = b => `<span class="box" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></span>`;
+
+document.getElementById("plates").innerHTML = finds.map(d => `
+  <figure class="plate"><div class="pic"><img src="/portfolio/faces/${esc(d.f)}" alt="${esc(d.t)} with a face-like shape" loading="lazy">${box(d.b)}</div>
+  <figcaption><b>${esc(d.t)}</b> · model ${pct(d.s)} sure</figcaption></figure>`).join("");
+
+document.getElementById("junk").innerHTML = junk.map(d => `
+  <figure class="plate"><div class="pic"><img src="/portfolio/faces/${esc(d.f)}" alt="${esc(d.w)} face" loading="lazy">${box(d.b)}</div>
+  <figcaption>${esc(d.w)} · ${pct(d.s)}</figcaption></figure>`).join("");
+
+const lbl = (x, isLeft, cls, text) => isLeft
+  ? `<span class="val l ${cls}" style="right:${100 - x}%">${esc(text)}</span>`
+  : `<span class="val r ${cls}" style="left:${x}%">${esc(text)}</span>`;
+const dumb = (rows, max) => rows.map(r => {
+  const a = 100 * r.o / max, z = 100 * r.n / max, lo = Math.min(a, z), hi = Math.max(a, z);
+  return `<div>${esc(r.k)}</div><div class="track">
+    <span class="seg" style="left:${lo}%;width:${hi - lo}%"></span>
+    <span class="dot o" style="left:${a}%"></span><span class="dot n" style="left:${z}%"></span>
+    ${lbl(a, a <= z, "o", r.of)}${lbl(z, z < a, "", r.nf)}</div>`;
+}).join("");
+document.getElementById("db1").innerHTML = dumb([
+  {k:"Real faces found", o:8, n:61, of:"8%", nf:"61%"},
+  {k:"Finds that were real", o:32, n:69, of:"32%", nf:"69%"}
+], 100);
+document.getElementById("db2").innerHTML = dumb([
+  {k:"My rejects still flagged", o:35, n:7, of:"35%", nf:"7%"},
+  {k:"Photos flagged at all", o:42 / 1.08, n:13 / 1.08, of:"42 of 108", nf:"13"},
+  {k:"Ranking my faces above my rejects", o:57, n:78, of:"0.57", nf:"0.78"}
+], 100);
+
+const credits = finds.concat(junk);
+document.getElementById("credits").innerHTML = credits.map(d => `<li>${esc(d.t || d.w)}: <a href="${esc(d.u)}">${esc(d.c)}</a>, ${d.lu ? `<a href="${esc(d.lu)}">${esc(d.l)}</a>` : esc(d.l)}</li>`).join("") +
+  `<li>Top photo: sandstone outcrop by sarangib, Pixabay</li><li>Tagging app screenshot shows the limestone cliff photo by VeleMarinkovic, Pixabay</li>`;
+
+const plates = document.getElementById("plates"), tog = document.getElementById("tog");
+tog.addEventListener("click", () => {
+  const hidden = plates.classList.toggle("hide");
+  tog.setAttribute("aria-pressed", String(hidden));
+  tog.textContent = hidden ? "Show the boxes" : "Hide the boxes";
+});
+
+}
+</script>
+</body>
+</html>
