@@ -13,7 +13,7 @@ export default function PortfolioHome() {
         I build systems that behave <em>like they&rsquo;re alive.</em>
       </h1>
       <p className="pf-statement-sub">
-        By day, I build the AI behind characters in Call of Duty: Modern Warfare 4. Outside of work, my prototypes, research and art ask
+        By day, I write the logic that decides what characters do in Call of Duty: Modern Warfare 4. Outside of work, my prototypes, research and art ask
         the same question: how does something move, respond and decide?
       </p>
 

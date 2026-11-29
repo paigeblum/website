@@ -52,7 +52,7 @@ export const projects: Project[] = [
     slug: "quadrupeds",
     tags: ["C++", "Behavior trees", "Animation state machines"],
     name: "Quadrupeds",
-    desc: "Four-legged AI, Call of Duty",
+    desc: "Dogs and robot dogs, Call of Duty",
     kind: "Call of Duty: Modern Warfare 4 / Campaign and DMZ / 2026",
     lede: "I was the sole engineer on the dogs in Call of Duty: Modern Warfare 4: I programmed how the companion dog, the attack dogs and the robot dogs think, move and fight.",
     hero: {
@@ -83,7 +83,7 @@ export const projects: Project[] = [
       },
       {
         label: "Reuse over rewrite",
-        text: "Much of our AI code was written for soldiers, and some of it broke on dogs. Instead of rewriting it, I tracked down each case and fixed it, so the dogs share the code soldiers already use.",
+        text: "Much of our character code was written for soldiers, and some of it broke on dogs. Instead of rewriting it, I tracked down each case and fixed it, so the dogs share the code soldiers already use.",
       },
       {
         label: "Why it matters",
@@ -120,10 +120,10 @@ export const projects: Project[] = [
   {
     slug: "vehicles",
     tags: ["C++", "GSC scripting"],
-    name: "AI and vehicles",
-    desc: "Vehicle AI, Call of Duty",
+    name: "Soldiers in vehicles",
+    desc: "Driving and shooting, Call of Duty",
     kind: "Call of Duty: Modern Warfare 4 / Campaign and DMZ / 2026",
-    lede: "I own the AI that lets enemy soldiers drive, ride in and shoot from more than 20 vehicles in Call of Duty: Modern Warfare 4, and I rewrote its core in C++.",
+    lede: "I own the code that decides how enemy soldiers drive, ride in and shoot from more than 20 vehicles in Call of Duty: Modern Warfare 4, and I rewrote its core in C++.",
     hero: {
       media: {
         type: "video",
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     tags: ["C++", "GDT editor", "Tree evaluation"],
     name: "Battle chatter",
     desc: "Soldier conversations, Call of Duty",
-    kind: "Call of Duty: Modern Warfare 4 / AI dialogue / 2026",
+    kind: "Call of Duty: Modern Warfare 4 / Character dialogue / 2026",
     lede: "I rebuilt how soldiers talk to each other in Call of Duty: Modern Warfare 4, so conversations start themselves from what is happening instead of a designer placing every line by hand.",
     hero: {
       media: {
@@ -291,7 +291,7 @@ export const projects: Project[] = [
       },
       {
         label: "Who I designed with",
-        text: "I'm a game AI engineer, and I came to this knowing nothing about autism therapy. My friend Claire Niehaus, who studies autism-related therapy at USC, became my guide. I asked her the questions I would have gotten wrong alone, like what movement a child expects back when they hand over a card, and her answers changed the design in four ways.",
+        text: "I program how game characters behave, and I came to this knowing nothing about autism therapy. My friend Claire Niehaus, who studies autism-related therapy at USC, became my guide. I asked her the questions I would have gotten wrong alone, like what movement a child expects back when they hand over a card, and her answers changed the design in four ways.",
       },
       {
         label: "Every child is different",
@@ -321,7 +321,7 @@ export const projects: Project[] = [
       },
       {
         label: "How it works",
-        text: "In a short guided setup, a few seconds of video teaches it each card. A small image recognizer (MobileNet) turns every camera frame into a set of numbers, and a nearest-neighbor classifier (it compares what it sees to the examples it was taught) decides which card is being held. It also learns what \"no card\" looks like, so it only responds when a card is held still for about a second and it is at least 80% sure. The responses are hand-designed, the same kind of character AI I build for games, so every reaction is predictable.",
+        text: "In a short guided setup, a few seconds of video teaches it each card. A small image recognizer (MobileNet) turns every camera frame into a set of numbers, and a nearest-neighbor classifier (it compares what it sees to the examples it was taught) decides which card is being held. It also learns what \"no card\" looks like, so it only responds when a card is held still for about a second and it is at least 80% sure. The responses are hand-designed, the same way I build character behavior for games, so every reaction is predictable.",
       },
       {
         label: "Designed for safety",

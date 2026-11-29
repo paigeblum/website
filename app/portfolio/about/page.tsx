@@ -22,7 +22,9 @@ export default function AboutPage() {
           <p className="pf-lede">
             I&rsquo;m an <strong>AI gameplay engineer at Infinity Ward</strong>.
             I program how characters in Call of Duty: Modern Warfare 4 think,
-            move and talk.
+            move and talk. In games, &ldquo;AI&rdquo; means this hand-built
+            logic, not trained models; my machine learning work is in my
+            prototypes and research.
           </p>
         </div>
       </div>
