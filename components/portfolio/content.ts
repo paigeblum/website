@@ -52,7 +52,7 @@ export const projects: Project[] = [
     slug: "quadrupeds",
     tags: ["C++", "Behavior trees", "Animation state machines"],
     name: "Quadrupeds",
-    desc: "Four-legged AI, Call of Duty",
+    desc: "Four-legged characters, Call of Duty",
     kind: "Call of Duty: Modern Warfare 4 / Campaign and DMZ / 2026",
     lede: "I was the sole engineer on the dogs in Call of Duty: Modern Warfare 4: I programmed how the companion dog, the attack dogs and the robot dogs think, move and fight.",
     hero: {
@@ -83,7 +83,7 @@ export const projects: Project[] = [
       },
       {
         label: "Reuse over rewrite",
-        text: "Much of our existing AI code was written for soldiers, and some of it caused bugs on dogs. Rather than rewrite it, I tracked down each case and fixed it so the dogs could share the code soldiers already use.",
+        text: "Much of our existing character behavior code was written for soldiers, and some of it caused bugs on dogs. Rather than rewrite it, I tracked down each case and fixed it so the dogs could share the code soldiers already use.",
       },
       {
         label: "Why it matters",
@@ -113,17 +113,17 @@ export const projects: Project[] = [
           alt: "K9 robot dogs charge across a shopping mall atrium toward the player, and one detonates",
         },
         caption:
-          "K9 robots (DMZ): explosive robot dogs on the same base as the attack dogs, retuned to move like machines, more direct, with no hesitation and no backing off.",
+          "K9 robots (DMZ): explosive robot dogs built on the same code as the attack dogs, retuned to move like machines, more direct, with no hesitation and no backing off.",
       },
     ],
   },
   {
     slug: "vehicles",
     tags: ["C++", "GSC scripting"],
-    name: "AI and vehicles",
-    desc: "Vehicle AI, Call of Duty",
+    name: "Soldiers and vehicles",
+    desc: "Soldiers in vehicles, Call of Duty",
     kind: "Call of Duty: Modern Warfare 4 / Campaign and DMZ / 2026",
-    lede: "I own the AI that lets enemy soldiers drive, ride in and shoot from more than 20 vehicles in Call of Duty: Modern Warfare 4, and I rewrote its core in C++.",
+    lede: "I own the code that lets enemy soldiers drive, ride in and shoot from more than 20 vehicles in Call of Duty: Modern Warfare 4, and I rewrote its core in C++.",
     hero: {
       media: {
         type: "video",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     rows: [
       {
         label: "What I built",
-        text: "In Call of Duty: Modern Warfare 4, enemy soldiers drive trucks, ride in them, shoot from them and fly helicopters, and I own the AI behind all of it. I rewrote the core of the system in C++ so it runs faster and is easier to extend, while designers keep working in the game's scripting language (GSC), so I built the tools that let them do that. On top of that I rebuilt how soldiers choose a seat to shoot from and how they get out, made their aim hold steady against moving targets, and let them jump out before the vehicle has stopped.",
+        text: "Enemy soldiers drive trucks, ride in them, shoot from them and fly helicopters, and one system decides all of it. I rewrote its core in C++ so it runs faster and is easier to extend. Designers still work in the game's scripting language (GSC), so I built the tools that let them keep doing that. On top of that I rebuilt how soldiers choose a seat to shoot from and how they get out, made their aim hold steady against moving targets, and let them jump out before the vehicle has stopped.",
       },
       {
         label: "Scale",
@@ -144,7 +144,7 @@ export const projects: Project[] = [
       },
       {
         label: "Making gunners feel alive",
-        text: "One problem I fixed myself: in Entrenched, the mission with the trenches, you can see enemy gunners up close, and they used to be a still body with a cannon sticking out, which felt uncanny and was hard to read. I built a feature that animates the barrel procedurally and plays specific reactions on the gunner's body, so the gun and the gunner move together. It improved the view from both third and first person, and it took riggers, designers and animators working together to get the animations right.",
+        text: "One problem I took on: in Entrenched, the mission with the trenches, you can see enemy gunners up close, and they used to be a still body with a cannon sticking out, which felt uncanny and was hard to read. I built a feature that animates the barrel procedurally and plays specific reactions on the gunner's body, so the gun and the gunner move together. It improved the view from both third and first person, and it took riggers, designers and animators working together to get the animations right.",
       },
       {
         label: "The hands problem",
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     tags: ["C++", "GDT editor", "Tree evaluation"],
     name: "Battle chatter",
     desc: "Soldier conversations, Call of Duty",
-    kind: "Call of Duty: Modern Warfare 4 / AI dialogue / 2026",
+    kind: "Call of Duty: Modern Warfare 4 / Soldier dialogue system / 2026",
     lede: "I rebuilt how soldiers talk to each other in Call of Duty: Modern Warfare 4, so conversations start themselves from what is happening instead of a designer placing every line by hand.",
     hero: {
       media: {
@@ -176,11 +176,11 @@ export const projects: Project[] = [
     rows: [
       {
         label: "",
-        text: "Battle chatter is the soldiers talking to each other: calling out what they saw, reacting to an explosion you set off, warning that they are about to chase you in a car. These lines make a world feel lived in, but only if they are logical and well timed. Before, the whole system lived in script and a designer had to trigger each line by hand.",
+        text: "Battle chatter is the soldiers talking to each other: calling out what they saw, reacting to an explosion you set off, warning that they are about to chase you in a car. The lines are written ahead of time, and the system decides which one plays and when. These lines make a world feel lived in, but only if they are logical and well timed. Before, the whole system lived in script and a designer had to trigger each line by hand.",
       },
       {
         label: "",
-        text: "With a designer, I reworked the entire system so it flows on its own. It is one big tree in C++: a root node walks down through the leaves to find the conversation that should play. The shape of the tree lives in the studio's GDT editor, where a designer can add whatever events they need and point each one at conversation assets. I wrote the code that lets the tree ask questions about the world, such as how long a soldier has been in combat or whether they are in fog, so each branch knows when it applies.",
+        text: "With a designer, I reworked the entire system so it flows on its own. It is one big tree in C++: the search starts at the root and walks down the branches until it reaches the conversation that should play. The shape of the tree lives in the studio's GDT editor, the tool where game assets are set up, where a designer can add whatever events they need and point each one at conversation assets. I wrote the code that lets the tree ask questions about the world, such as how long a soldier has been in combat or whether they are in fog, so each branch knows when it applies.",
       },
       {
         label: "",
@@ -247,11 +247,11 @@ export const projects: Project[] = [
       },
       {
         label: "Better derivatives",
-        text: "Some marks still landed in the wrong place because the slopes of the curve were calculated with slow hand-written loops. Switching to Python's numerical packages made them far more accurate.",
+        text: "Some marks still landed in the wrong place because the slopes of the curve were calculated in hand-written loops that had errors. Computing them with NumPy, Python's numerical library, fixed that.",
       },
       {
         label: "Naming each pose",
-        text: "Once the marks landed in the right places, I labeled them. A mark at an inflection point of the foot-position curve is a foot landing, and the slope's direction says which foot. A mark at an inflection point of the velocity curve is a foot crossing, and the same logic names the foot.",
+        text: "Once the marks landed in the right places, I labeled them. A mark at a peak or valley of the foot-distance curve is a foot landing, and which way the curve is turning says which foot. A mark at a peak or valley of the velocity curve, which is where the distance curve crosses the middle, is one foot passing the other, and the same logic names the foot.",
       },
       {
         label: "What it does for animators",
@@ -263,7 +263,7 @@ export const projects: Project[] = [
       },
       {
         label: "Built with",
-        text: "Python, an RBF kernel (a smoothing technique from machine learning), and Python's numerical packages.",
+        text: "Python, NumPy, and an RBF kernel (a smoothing technique from machine learning).",
       },
     ],
   },
@@ -321,11 +321,11 @@ export const projects: Project[] = [
       },
       {
         label: "How it works",
-        text: "In a short guided setup, a few seconds of video teaches it each of the child's own cards. A small image recognizer (MobileNet) turns every camera frame into a set of numbers, and a nearest-neighbor classifier (it compares what it sees to the examples it was taught) decides which card is being held. It also learns what \"no card\" looks like, so it only responds when a card is held still for about a second and it is at least 80% sure. The response itself comes from hand-designed behavior, the same kind of character AI I build for games, so every reaction is predictable.",
+        text: "In a short guided setup, a few seconds of video teaches it each of the child's own cards. A small image recognizer (MobileNet) turns every camera frame into a set of numbers, and a nearest-neighbor classifier (it compares what it sees to the examples it was taught) decides which card is being held. It also learns what \"no card\" looks like, so it only responds when a card is held still for about a second and it is at least 80% sure. The response itself comes from hand-designed behavior, the same kind of character behavior I build for games, so every reaction is predictable.",
       },
       {
         label: "Designed for safety",
-        text: "Because the user is a child, I decided up front what it must never do. It is not a chatbot, and nothing it says is generated: it can only say what is on a short list of responses that the therapist can read and edit. It never goes online after setup, because the vision model downloads once and then runs on the device, and it never stores or sends video. It never prompts or pressures the child, it waits for them to start, and the word \"no\" always stops everything instantly. A grown-up brings the real items and the therapist reads the session summary, so it supports the people in a child's life instead of replacing them.",
+        text: "Because the user is a child, I decided up front what it must never do. It is not a chatbot, and nothing it says is generated: it can only say what is on a short list of responses that the therapist can read and edit. It never goes online after setup, because the vision model downloads once and then runs on the device, and it never stores or sends video. It never prompts or pressures the child, it waits for them to start, and the \"no\" card always stops everything instantly. A grown-up brings the real items and the therapist reads the session summary, so it supports the people in a child's life instead of replacing them.",
       },
       {
         label: "What happened",
@@ -343,10 +343,10 @@ export const projects: Project[] = [
   },
   {
     slug: "dancing-leg",
-    tags: ["Python", "Motion matching", "In progress"],
+    tags: ["Python", "Motion capture", "In progress"],
     name: "Dancing leg",
     desc: "Predicting a missing leg",
-    kind: "In progress / Motion matching / Python",
+    kind: "In progress / Motion capture / Python",
     lede: "I am testing how much the rest of a dancer's body reveals about a missing lower leg, starting with simple models and building toward motion matching.",
     hero: {
       media: {
@@ -361,7 +361,7 @@ export const projects: Project[] = [
     rows: [
       {
         label: "",
-        text: "Can the rest of a moving body tell you what a missing leg should do? I hide part of one leg in recorded motion and ask different predictors to fill it in from everything else, using only the past, the way a worn sensor suit would. I trained in ballet for eleven years, and this project comes from that: a dancer's legs and torso move as one thought, so the rest of the body already holds clues about the part you cannot see.",
+        text: "Can the rest of a moving body tell you what a missing leg should do? I hide part of one leg in recorded motion and ask different predictors to fill it in from everything else, using only what has already happened, the way a device worn on the body would have to. I trained in ballet for eleven years, and this project comes from that: a dancer's legs and torso move as one thought, so the rest of the body already holds clues about the part you cannot see.",
       },
       {
         label: "",
@@ -409,7 +409,7 @@ export const projects: Project[] = [
       },
       {
         label: "Built with",
-        text: "Python, NumPy and SciPy, and motion matching (searching recorded motion for the closest match).",
+        text: "Python, NumPy and SciPy, on DanceDB motion capture. Motion matching (searching recorded motion for the closest match) is next.",
       },
     ],
   },
@@ -470,7 +470,7 @@ export const projects: Project[] = [
       },
       {
         label: "Teaching it my eye",
-        text: "MIT's photos are mostly everyday objects, not landscapes, so I built a loop to teach the model what I see outdoors. A scanner pulls nature photos from Pixabay and Wikimedia Commons and runs the model on each one. Then I go through every find in a small tagging app and answer: face, or not a face. My answers retrain the model, and I test it on photos of mine that it never trained on. Over two rounds I judged 812 finds from 3,131 photos.",
+        text: "MIT's photos are mostly everyday objects, not landscapes, so I built a loop to teach the model what I see outdoors. A scanner pulls nature photos from Pixabay and Wikimedia Commons and runs the model on each one. Then I go through every find in a small tagging app and answer: face, or not a face. My answers retrain the model, and I test it on photos I tagged that it never trained on. Over two rounds I judged 812 finds from 3,131 photos.",
         figure: {
           media: {
             type: "image",
@@ -520,7 +520,7 @@ export const projects: Project[] = [
   },
   {
     slug: "steerable-images",
-    tags: ["PyTorch", "CNN features", "Linear regression"],
+    tags: ["PyTorch", "CNN", "Linear regression"],
     name: "Steerable images",
     desc: "AI image research",
     kind: "Senior capstone research / Colgate University / 2024",
@@ -546,7 +546,7 @@ export const projects: Project[] = [
       },
       {
         label: "What we found",
-        text: "Both models predicted well: the CNN's mean squared error was under 0.0001, and the linear model's was 0.002. The most influential feature was whether an image was real or AI-generated, and the models were least accurate on real images. Our results matched ArtWhisperer's: nature and city images were more steerable (weights of 0.035 and 0.041), and art and fantasy images less (-0.023 and -0.056).",
+        text: "The CNN's mean squared error was under 0.0001, and the linear model's was 0.002. The most influential feature was whether an image was real or AI-generated, and the models were least accurate on real images. Our results matched ArtWhisperer's: nature and city images were more steerable (weights of 0.035 and 0.041), and art and fantasy images less (-0.023 and -0.056).",
       },
       {
         label: "Why it matters",
@@ -562,7 +562,7 @@ export const projects: Project[] = [
       },
       {
         label: "Built with",
-        text: "PyTorch, CNN features (what an image-recognition network sees), and linear regression.",
+        text: "PyTorch, a convolutional neural network (CNN), and linear regression.",
       },
     ],
     links: [
@@ -573,10 +573,10 @@ export const projects: Project[] = [
   {
     slug: "lyric-rnns",
     tags: ["Python", "Keras", "Bidirectional LSTM"],
-    name: "Lyric RNNs",
+    name: "Lyric generation",
     desc: "Neural nets writing lyrics",
     kind: "Course project / Neural networks and deep learning / 2023",
-    lede: "We trained neural networks to write song lyrics in the style of pop and progressive rock, then compared what each genre revealed.",
+    lede: "We trained neural networks to write song lyrics in the style of pop and progressive rock, then compared what each model picked up about its genre.",
     hero: {
       media: {
         type: "image",
@@ -595,7 +595,7 @@ export const projects: Project[] = [
       },
       {
         label: "",
-        text: "We split a Kaggle dataset of 830 songs into pop and progressive rock. We wanted to generate a whole verse instead of a line or two, so each complete line became one token. That exposed a bug where the last line of one song ran into the first line of the next, which we fixed by adding a line break to a copy of the data.",
+        text: "We split a Kaggle dataset of 830 songs into pop and progressive rock. We split the lyrics into complete lines, so each line became one training example and each word one token. That exposed a bug where the last line of one song ran into the first line of the next, which we fixed by adding a line break to a copy of the data.",
       },
       {
         label: "",
