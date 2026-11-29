@@ -52,7 +52,7 @@ export const projects: Project[] = [
     slug: "quadrupeds",
     tags: ["C++", "Behavior trees", "Animation state machines"],
     name: "Quadrupeds",
-    desc: "Four-legged AI, Call of Duty",
+    desc: "Dogs and robot dogs, Call of Duty",
     kind: "Call of Duty: Modern Warfare 4 / Campaign and DMZ / 2026",
     lede: "I was the sole engineer on the dogs in Call of Duty: Modern Warfare 4: I programmed how the companion dog, the attack dogs and the robot dogs think, move and fight.",
     hero: {
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     rows: [
       {
         label: "The three dogs",
-        text: "I wrote the behavior for all three: Rex, the companion who runs with you in the opening of DMZ (adapted from our attack dog), the campaign attack dogs, and the robot dogs. Each had its own designer and wanted something different, so I worked with each of them and built the code as a base that any four-legged character in a future game can reuse.",
+        text: "I wrote the behavior for all three: Rex, the companion who runs with you at the start of DMZ; the attack dogs in the campaign; and the robot dogs. Each had its own designer who wanted something different, so I worked with each of them and built the code as a base that any four-legged character in a future game can reuse.",
       },
       {
         label: "Where you meet them",
@@ -75,15 +75,15 @@ export const projects: Project[] = [
       },
       {
         label: "One system, three dogs",
-        text: "Rex, the robot dogs and the bio dog (our base attack dog) each have their own behavior tree, the logic that decides what to do next, and their own animations, but all of them share one animation state machine that switches between movements. I built the attacks so they could differ: robot dogs fire tasers and explode, the campaign attack dogs perform synced takedowns, and there is also a regular attack that isn't synced. I kept it all readable so every designer could tune their own dog without me.",
+        text: "Each dog has its own behavior tree (the logic that decides what to do next) and its own animations, but all three share one animation state machine (the part that switches between movements), and Rex started as a copy of the attack dog. I built the attacks so each dog could fight differently: the robot dogs fire tasers and explode, the attack dogs perform synced takedowns, and there is also a simpler attack that isn't synced. I kept it all readable so every designer could tune their own dog without me.",
       },
       {
         label: "The hard part: melee",
-        text: "A dog's bite had to start close enough to feel fair, connect wherever the player moved, and still miss if the player dodged. My first version charged into a melee state with an animation that plays once, but the distance to cover is different every time. I realized it needed a looping animation to fill the gap, and then reworked the system so every attack style could use it.",
+        text: "A dog's bite had to start close enough to feel fair, connect wherever the player moved, and still miss if the player dodged. My first version played a single lunge animation, but the distance to cover was different every time. The fix was a looping animation that fills the gap until the dog is close enough, and I reworked the system so every attack style could use it.",
       },
       {
         label: "Reuse over rewrite",
-        text: "Much of our existing AI code was written for soldiers, and some of it caused bugs on dogs. Rather than rewrite it, I tracked down each case and fixed it so the dogs could share the code soldiers already use.",
+        text: "Much of our character code was written for soldiers, and some of it broke on dogs. Instead of rewriting it, I tracked down each case and fixed it, so the dogs share the code soldiers already use.",
       },
       {
         label: "Why it matters",
@@ -120,10 +120,10 @@ export const projects: Project[] = [
   {
     slug: "vehicles",
     tags: ["C++", "GSC scripting"],
-    name: "AI and vehicles",
-    desc: "Vehicle AI, Call of Duty",
+    name: "Soldiers in vehicles",
+    desc: "Driving and shooting, Call of Duty",
     kind: "Call of Duty: Modern Warfare 4 / Campaign and DMZ / 2026",
-    lede: "I own the AI that lets enemy soldiers drive, ride in and shoot from more than 20 vehicles in Call of Duty: Modern Warfare 4, and I rewrote its core in C++.",
+    lede: "I own the code that decides how enemy soldiers drive, ride in and shoot from more than 20 vehicles in Call of Duty: Modern Warfare 4, and I rewrote its core in C++.",
     hero: {
       media: {
         type: "video",
@@ -136,19 +136,19 @@ export const projects: Project[] = [
     rows: [
       {
         label: "What I built",
-        text: "In Call of Duty: Modern Warfare 4, enemy soldiers drive trucks, ride in them, shoot from them and fly helicopters, and I own the AI behind all of it. I rewrote the core of the system in C++ so it runs faster and is easier to extend, while designers keep working in the game's scripting language (GSC), so I built the tools that let them do that. On top of that I rebuilt how soldiers choose a seat to shoot from and how they get out, made their aim hold steady against moving targets, and let them jump out before the vehicle has stopped.",
+        text: "I rewrote the core of the system in C++ so it runs faster and is easier to extend. Designers still work in the game's scripting language (GSC), so I built the tools that connect the two. On top of that, I rebuilt how soldiers choose a seat to shoot from and how they get out, made their aim hold steady against moving targets, and let them jump out before a vehicle stops.",
       },
       {
         label: "Scale",
-        text: "It has to work for more than 20 vehicles, each built and animated differently. You meet it all over the game, in the convoys and patrols of DMZ and in many campaign missions, including one that opens with a firefight in traffic.",
+        text: "Every vehicle is built and animated differently, from trucks to helicopters, and the same system has to work for all of them. You meet it all over the game: in the convoys and patrols of DMZ and in many campaign missions, including one that opens with a firefight in traffic.",
       },
       {
         label: "Making gunners feel alive",
-        text: "One problem I fixed myself: in Entrenched, the mission with the trenches, you can see enemy gunners up close, and they used to be a still body with a cannon sticking out, which felt uncanny and was hard to read. I built a feature that animates the barrel procedurally and plays specific reactions on the gunner's body, so the gun and the gunner move together. It improved the view from both third and first person, and it took riggers, designers and animators working together to get the animations right.",
+        text: "One problem I fixed myself: in Entrenched, the trench mission, you see enemy gunners up close, and they used to be a still body with a cannon sticking out, which felt uncanny and was hard to read. I built a feature that animates the barrel in code and plays reactions on the gunner's body, so gun and gunner move together. It took riggers, designers and animators working together to get right, and it improved the view in both first and third person.",
       },
       {
         label: "The hands problem",
-        text: "A smaller bug, but a visible one: when a turret swung back and forth, the gunner's hands slid off it and left a gap. I fixed it with inverse kinematics, a technique that makes a hand reach a target, so the hands stay on the turret as it moves.",
+        text: "A smaller but visible bug: when a turret swung, the gunner's hands slid off it. I fixed it with inverse kinematics, a technique that makes a hand reach for a target, so the hands stay on the turret as it moves.",
       },
       {
         label: "Built with",
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     tags: ["C++", "GDT editor", "Tree evaluation"],
     name: "Battle chatter",
     desc: "Soldier conversations, Call of Duty",
-    kind: "Call of Duty: Modern Warfare 4 / AI dialogue / 2026",
+    kind: "Call of Duty: Modern Warfare 4 / Character dialogue / 2026",
     lede: "I rebuilt how soldiers talk to each other in Call of Duty: Modern Warfare 4, so conversations start themselves from what is happening instead of a designer placing every line by hand.",
     hero: {
       media: {
@@ -176,23 +176,23 @@ export const projects: Project[] = [
     rows: [
       {
         label: "",
-        text: "Battle chatter is the soldiers talking to each other: calling out what they saw, reacting to an explosion you set off, warning that they are about to chase you in a car. These lines make a world feel lived in, but only if they are logical and well timed. Before, the whole system lived in script and a designer had to trigger each line by hand.",
+        text: "Battle chatter is the soldiers talking to each other: calling out what they saw, reacting to an explosion you set off, warning that they are about to chase you in a car. These lines make a world feel lived in, but only if they are logical and well timed. Before, the system lived in script and a designer had to trigger each line by hand.",
       },
       {
         label: "",
-        text: "With a designer, I reworked the entire system so it flows on its own. It is one big tree in C++: a root node walks down through the leaves to find the conversation that should play. The shape of the tree lives in the studio's GDT editor, where a designer can add whatever events they need and point each one at conversation assets. I wrote the code that lets the tree ask questions about the world, such as how long a soldier has been in combat or whether they are in fog, so each branch knows when it applies.",
+        text: "With a designer, I rebuilt it so conversations start on their own. It is one big tree in C++: starting at the root, it walks down the branches to find the conversation that fits the moment. Designers shape the tree in the studio's GDT editor, adding the events they need and pointing each one at its lines. I wrote the code that lets the tree ask questions about the world, such as how long a soldier has been in combat or whether they are in fog, so each branch knows when it applies.",
       },
       {
         label: "",
-        text: "I also built a filter so a conversation only plays if a player is close enough to hear it. Walk up to a soldier and they might say they just saw someone, react to your explosion, or say they are about to chase you.",
+        text: "I also built a filter so a conversation only plays if a player is close enough to hear it.",
       },
       {
         label: "",
-        text: "Then we ran into repetition. The events that trigger conversations can fire many times with many players around, so you could hear the same exchange over and over. I built a cooldown system that can be set on a whole tree, on a subtree, or on a single conversation, so the tree manager knows when it is the right moment to play something.",
+        text: "Then we ran into repetition: with many players around, the same event could fire again and again, and you would hear the same exchange over and over. I built cooldowns that can be set on a whole tree, a branch or a single conversation, so the system knows when it's the right moment to speak.",
       },
       {
         label: "",
-        text: "Now a designer only has to build the right tree in the GDT editor and the conversations flow, with no hand-placed script. When they want control, they can use functions I gave them to stop a conversation or add custom behavior. The same tree also drives the noises of non-human characters like the quadrupeds.",
+        text: "Now a designer only builds the tree and the conversations flow, with no hand-placed script. When they want control, functions I wrote let them stop a conversation or add custom behavior. The same tree also drives the sounds of non-human characters like the dogs.",
       },
       {
         label: "Built with",
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     rows: [
       {
         label: "The problem",
-        text: "To blend one walk or run animation into another smoothly, the game needs to know where the feet are in each step. Every cycle gets four marks: right foot down, left foot down, and each foot passing the other. Animators placed those marks by hand, or relied on an older algorithm that broke whenever the motion data was noisy. I built a tool that finds them automatically.",
+        text: "To blend one walk or run animation into another smoothly, the game needs to know where the feet are in each step. Every cycle gets four marks: right foot down, left foot down, and each foot passing the other. Animators placed those marks by hand, or relied on an older algorithm that broke whenever the motion data was noisy.",
       },
       {
         label: "The idea",
@@ -229,7 +229,7 @@ export const projects: Project[] = [
       },
       {
         label: "",
-        text: "I got to take part in motion capture data collection at the studio, which helped inspire the technique.",
+        text: "I took part in motion capture sessions at the studio, which helped inspire the technique.",
         figure: {
           media: {
             type: "image",
@@ -243,11 +243,11 @@ export const projects: Project[] = [
       },
       {
         label: "Smoothing the noise",
-        text: "Raw motion data is full of tiny bumps, and the old algorithm placed marks on them. I used a smoothing technique from machine learning (a radial basis function) to draw a clean line through the data. Because each animation has its own curve, I added a step that picks how wavy the line should be by minimizing its error against the data, so it neither fits too loosely nor too tightly.",
+        text: "Raw motion data is full of tiny bumps, and the old algorithm put marks on them. I used a smoothing technique from machine learning (a radial basis function) to draw a clean line through the data. Because every animation is different, the tool picks how smooth each line should be by measuring its error, so it fits neither too loosely nor too tightly.",
       },
       {
         label: "Better derivatives",
-        text: "Some marks still landed in the wrong place because the slopes of the curve were calculated with slow hand-written loops. Switching to Python's numerical packages made them far more accurate.",
+        text: "Some marks still landed in the wrong place because the curve's slopes were calculated with slow, hand-written loops. Switching to Python's numerical packages made them far more accurate.",
       },
       {
         label: "Naming each pose",
@@ -255,11 +255,11 @@ export const projects: Project[] = [
       },
       {
         label: "What it does for animators",
-        text: "Instead of hand-placing notes on thousands of animations, an animator clicks a button, a new track of marks appears in the animation editor, and they adjust any that look off. It is also much more accurate than the algorithm it replaced, and every mark can be traced to a peak or crossing on the curve, so it is easy to see why it landed where it did. I wanted the tool to take over the tedious part of the job without taking control away from animators, so they spend their time on judgment and craft and keep the last word on every mark.",
+        text: "Instead of hand-placing marks on thousands of animations, an animator clicks a button, a new track of marks appears in the animation editor, and they adjust any that look off. It is far more accurate than the algorithm it replaced, and every mark traces back to a peak or crossing on the curve, so it's easy to see why it landed where it did. I wanted it to take over the tedious part of the job while animators keep the last word on every mark.",
       },
       {
         label: "Where it stops",
-        text: "It works on most animations. A few have a stretch of nearly still, slightly noisy motion at the start or end, which can create false marks, so I proposed letting animators drop notes where marks should start and end.",
+        text: "It works on most animations. A few start or end with nearly still, slightly noisy motion that creates false marks, so I proposed letting animators mark where the steps begin and end.",
       },
       {
         label: "Built with",
@@ -272,7 +272,7 @@ export const projects: Project[] = [
     tags: ["JavaScript", "TensorFlow.js", "Image classifier"],
     name: "Card companion",
     desc: "Picture-card companion",
-    kind: "Prototype / Designed with Claire Niehaus",
+    kind: "Prototype / Designed with Claire Niehaus / 2026",
     lede: "I designed and built a companion character that practices picture-card communication with children, together with a USC student who studies autism therapy.",
     hero: {
       media: {
@@ -287,19 +287,19 @@ export const projects: Project[] = [
     rows: [
       {
         label: "The starting point",
-        text: "Many children on the autism spectrum don't use spoken language, and a common way to give them a voice is PECS, the Picture Exchange Communication System. The child hands a picture card of something they want to another person, who responds right away. It was developed in 1985 at the Delaware Autism Program, and it matters because the child is the one who starts the conversation, which earlier methods often didn't ask of them. I wanted to build a way for a child to practice that exchange between sessions with a therapist.",
+        text: "Many children on the autism spectrum don't use spoken language, and a common way to give them a voice is PECS, the Picture Exchange Communication System: the child hands a picture card of something they want to another person, who responds right away. What makes it work is that the child starts the conversation. I wanted to build a way for a child to practice that exchange between sessions with a therapist.",
       },
       {
         label: "Who I designed with",
-        text: "I'm a game AI engineer, and I came to this knowing nothing about autism therapy. My friend Claire Niehaus, who is studying autism-related therapy at USC, became my guide. I asked her the questions I would have gotten wrong alone, like what kind of movement a child expects back when they present a card, and her answers changed the design in four ways.",
+        text: "I program how game characters behave, and I came to this knowing nothing about autism therapy. My friend Claire Niehaus, who studies autism-related therapy at USC, became my guide. I asked her the questions I would have gotten wrong alone, like what movement a child expects back when they hand over a card, and her answers changed the design in four ways.",
       },
       {
         label: "Every child is different",
-        text: "Claire told me that every child needs and wants something different, and that the first step of the process is meeting the child and putting together a basic set of cards. So I made everything customizable per child. A therapist or parent fills in a short profile (the child's name, real items to match, how much the character moves, the pace), and every answer changes how the companion behaves. The cards it recognizes are the child's own.",
+        text: "Claire told me every child needs something different, and that therapy starts by meeting the child and putting together their own set of cards. So I made everything customizable. A therapist or parent fills in a short profile (the child's name, real items to match, how much the character moves, the pace), and the companion learns to recognize that child's own cards.",
       },
       {
         label: "Sound is a choice",
-        text: "She also told me that some children respond to sound and others don't, so I added a sound setting with three levels (off, soft or normal). With sound off, the words appear on screen and music is shown as notes.",
+        text: "Some children respond to sound and others don't, so there are three sound levels: off, soft and normal. With sound off, words appear on screen and music shows as notes.",
       },
       {
         label: "A character made for them",
@@ -317,15 +317,15 @@ export const projects: Project[] = [
       },
       {
         label: "Start with first words",
-        text: "My first prototype included words like \"yes\", but Claire explained that those aren't part of the first step of training, and that the tool should help children practice first words rather than teach anything complex. So I narrowed it to simple first cards: bubbles, music, no, help and dog.",
+        text: "My first prototype included words like \"yes,\" but Claire explained that those come later in training, and that the tool should help children practice first words, not teach anything complex. So I narrowed it to five first cards: bubbles, music, no, help and dog.",
       },
       {
         label: "How it works",
-        text: "In a short guided setup, a few seconds of video teaches it each of the child's own cards. A small image recognizer (MobileNet) turns every camera frame into a set of numbers, and a nearest-neighbor classifier (it compares what it sees to the examples it was taught) decides which card is being held. It also learns what \"no card\" looks like, so it only responds when a card is held still for about a second and it is at least 80% sure. The response itself comes from hand-designed behavior, the same kind of character AI I build for games, so every reaction is predictable.",
+        text: "In a short guided setup, a few seconds of video teaches it each card. A small image recognizer (MobileNet) turns every camera frame into a set of numbers, and a nearest-neighbor classifier (it compares what it sees to the examples it was taught) decides which card is being held. It also learns what \"no card\" looks like, so it only responds when a card is held still for about a second and it is at least 80% sure. The responses are hand-designed, the same way I build character behavior for games, so every reaction is predictable.",
       },
       {
         label: "Designed for safety",
-        text: "Because the user is a child, I decided up front what it must never do. It is not a chatbot, and nothing it says is generated: it can only say what is on a short list of responses that the therapist can read and edit. It never goes online after setup, because the vision model downloads once and then runs on the device, and it never stores or sends video. It never prompts or pressures the child, it waits for them to start, and the word \"no\" always stops everything instantly. A grown-up brings the real items and the therapist reads the session summary, so it supports the people in a child's life instead of replacing them.",
+        text: "Because the user is a child, I decided up front what it must never do. It is not a chatbot: nothing it says is generated, and everything comes from a short list of responses the therapist can read and edit. After setup it never goes online, since the vision model downloads once and runs on the device, and it never stores or sends video. It never prompts or pressures the child, it waits for them to start, and the word \"no\" stops everything instantly. A grown-up brings the real items and the therapist reads the session summary, so it supports the people in a child's life instead of replacing them.",
       },
       {
         label: "What happened",
@@ -346,7 +346,7 @@ export const projects: Project[] = [
     tags: ["Python", "Motion matching", "In progress"],
     name: "Dancing leg",
     desc: "Predicting a missing leg",
-    kind: "In progress / Motion matching / Python",
+    kind: "In progress / Motion matching / 2026",
     lede: "I am testing how much the rest of a dancer's body reveals about a missing lower leg, starting with simple models and building toward motion matching.",
     hero: {
       media: {
@@ -365,7 +365,7 @@ export const projects: Project[] = [
       },
       {
         label: "",
-        text: "I start with simple predictors on purpose: the average pose, an echo that replays the other leg after a delay (a classic idea that works for walking), and a linear model that looks at the whole body. They set the bar that a neural network and motion matching, the technique game animators use to find the closest recorded pose, will have to beat. Every predictor follows two rules a real device would force on it. It never sees the hidden joints, and its guess at each moment uses only earlier frames. I also split the data so no dancer appears in both training and testing.",
+        text: "I start with simple predictors on purpose: the average pose; an echo that replays the other leg after a delay (a classic idea that works for walking); and a linear model that looks at the whole body. They set the bar that a neural network and motion matching (the technique game animators use to find the closest recorded pose) will have to beat. Every predictor follows two rules a real device would force on it: it never sees the hidden joints, and each guess uses only earlier frames. No dancer appears in both training and testing.",
       },
       {
         label: "",
@@ -373,11 +373,11 @@ export const projects: Project[] = [
       },
       {
         label: "",
-        text: "On 49 DanceDB recordings, hiding the ankle and toe, the linear model's average ankle error was 20 degrees, against 28 degrees for the average pose and 34 degrees for the echo. The toe error was 14, 20 and 22 degrees. These averages weight each recording by its length. Two things stand out: the rest of a dancer's body does carry information about the missing foot, and the echo, which suits walking, does worse than guessing the average pose, because dancers use their legs differently.",
+        text: "On 49 DanceDB recordings with the ankle and toe hidden, the linear model's average ankle error was 20 degrees, against 28 for the average pose and 34 for the echo; toe errors were 14, 20 and 22 degrees (averages weighted by recording length). Two things stand out: the rest of a dancer's body does carry information about the missing foot, and the echo, which suits walking, does worse than simply guessing the average pose, because dancers use their legs differently.",
       },
       {
         label: "",
-        text: "Looking at the recordings one at a time, the linear model beat the average-pose guess on 47 of 49. On 14 of them it cut the ankle error by more than 10 degrees, and on two it did slightly worse, so it does not help every dancer equally. It helped most where the average pose is far off, around 50 degrees, and least where a dancer's ankle already stays close to the average.",
+        text: "Recording by recording, the linear model beat the average pose on 47 of 49, cut the ankle error by more than 10 degrees on 14, and did slightly worse on two, so it doesn't help every dancer equally. It helped most where the average pose was far off, around 50 degrees, and least where a dancer's ankle stays close to average.",
         figure: {
           media: {
             type: "image",
@@ -434,7 +434,7 @@ export const projects: Project[] = [
     rows: [
       {
         label: "Where it started",
-        text: "I live in LA and drive a lot. Every so often a mountainside lines up against the sky and I see a face, or the silhouette of someone standing on the ridge. A few seconds later the angle changes and it's just rock again. Perspective is everything: from one angle you see a face, from the next something else. Psychologists call this pareidolia, the brain's habit of finding faces in things that don't have them. I wanted to know if I could build something that finds these faces the way my brain does on its own.",
+        text: "I live in LA and drive a lot. Every so often a mountainside lines up against the sky and I see a face, or the silhouette of someone standing on the ridge. A few seconds later the angle changes and it's just rock again. Psychologists call this pareidolia, the brain's habit of finding faces in things that don't have them. It's the reverse of my day job: instead of making something lifeless seem alive, I wanted to build something that finds where our brains already see life.",
         figure: {
           media: {
             type: "image",
@@ -514,7 +514,6 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: "Open the interactive version", href: "/portfolio/faces-in-the-mountains.html" },
       { label: "MIT's Faces in Things dataset", href: "https://github.com/mhamilton723/FacesInThings" },
     ],
   },
@@ -522,9 +521,9 @@ export const projects: Project[] = [
     slug: "steerable-images",
     tags: ["PyTorch", "CNN features", "Linear regression"],
     name: "Steerable images",
-    desc: "AI image research",
+    desc: "Text-to-image research",
     kind: "Senior capstone research / Colgate University / 2024",
-    lede: "With two teammates, I trained models to predict from an image alone how easily an AI image generator can be steered toward it.",
+    lede: "With two teammates, I trained models to predict from an image alone how easily a text-to-image generator (like DALL-E) can be steered toward it.",
     hero: {
       media: {
         type: "image",
@@ -542,7 +541,7 @@ export const projects: Project[] = [
       },
       {
         label: "How we tested it",
-        text: "We started from ArtWhisperer, a public dataset of more than 51,000 human attempts to steer an AI image generator toward a target picture. We trained two models on it: linear regression on yes or no features of each image (does it show nature, people, a city), and a convolutional neural network (CNN) that looks at the raw picture, resized to 128 by 128 pixels and trained for 10 epochs.",
+        text: "We started from ArtWhisperer, a public dataset of more than 51,000 human attempts to steer a text-to-image generator toward a target picture. We trained two models on it: linear regression on yes or no features of each image (does it show nature, people, a city), and a convolutional neural network (CNN) that looks at the raw picture, resized to 128 by 128 pixels and trained for 10 epochs.",
       },
       {
         label: "What we found",
@@ -550,7 +549,7 @@ export const projects: Project[] = [
       },
       {
         label: "Why it matters",
-        text: "Understanding which features raise or lower steerability shows where text-to-image models can improve. That can cut the time and resources it takes to produce custom images for advertising, media and art. It also raised a question for us: the feature that mattered most was whether an image was AI-generated, which means these models behave differently on pictures made by other models than on the world they were trained to imitate.",
+        text: "Knowing which features make an image easier or harder to steer shows where text-to-image models can improve, which could save time making custom images for advertising, media and art. It also raised a question for us: the feature that mattered most was whether an image was AI-generated, so these models behave differently on pictures made by other models than on the world they were trained to imitate.",
       },
       {
         label: "Honest limits",
@@ -558,7 +557,7 @@ export const projects: Project[] = [
       },
       {
         label: "How we worked",
-        text: "Emily Kociubes, Nyah Harrison and I did all of it together. We met to divide the work, shared our progress and gave each other opinions, and spent a lot of time working through problems in a room together.",
+        text: "Emily Kociubes, Nyah Harrison and I did all of it together: we divided the work, shared our progress and feedback, and worked through a lot of problems in a room together.",
       },
       {
         label: "Built with",
@@ -595,11 +594,11 @@ export const projects: Project[] = [
       },
       {
         label: "",
-        text: "We split a Kaggle dataset of 830 songs into pop and progressive rock. We wanted to generate a whole verse instead of a line or two, so each complete line became one token. That exposed a bug where the last line of one song ran into the first line of the next, which we fixed by adding a line break to a copy of the data.",
+        text: "We split a Kaggle dataset of 830 songs into pop and progressive rock. To generate whole verses instead of a line or two, we made each complete line one token. That exposed a bug where the last line of one song ran into the first line of the next, which we fixed by adding a line break between songs.",
       },
       {
         label: "",
-        text: "We trained a standard LSTM (a type of recurrent network built to remember across long stretches of text) and a bidirectional LSTM, which also reads the lyrics in reverse. The loss plots favored the bidirectional one. Because validation loss started climbing after about 25 epochs, we cut training to 25 epochs and lowered the batch size to limit overfitting.",
+        text: "We trained a standard LSTM (a recurrent network built to remember across long stretches of text) and a bidirectional LSTM, which also reads the lyrics in reverse. The loss plots favored the bidirectional one. Because validation loss started climbing after about 25 epochs, we stopped training there and lowered the batch size to limit overfitting.",
       },
       {
         label: "",
