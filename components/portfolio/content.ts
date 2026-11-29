@@ -522,9 +522,9 @@ export const projects: Project[] = [
     slug: "steerable-images",
     tags: ["PyTorch", "CNN features", "Linear regression"],
     name: "Steerable images",
-    desc: "AI image research",
+    desc: "Text-to-image research",
     kind: "Senior capstone research / Colgate University / 2024",
-    lede: "With two teammates, I trained models to predict from an image alone how easily an AI image generator can be steered toward it.",
+    lede: "With two teammates, I trained models to predict from an image alone how easily a text-to-image generator (like DALL-E) can be steered toward it.",
     hero: {
       media: {
         type: "image",
@@ -542,7 +542,7 @@ export const projects: Project[] = [
       },
       {
         label: "How we tested it",
-        text: "We started from ArtWhisperer, a public dataset of more than 51,000 human attempts to steer an AI image generator toward a target picture. We trained two models on it: linear regression on yes or no features of each image (does it show nature, people, a city), and a convolutional neural network (CNN) that looks at the raw picture, resized to 128 by 128 pixels and trained for 10 epochs.",
+        text: "We started from ArtWhisperer, a public dataset of more than 51,000 human attempts to steer a text-to-image generator toward a target picture. We trained two models on it: linear regression on yes or no features of each image (does it show nature, people, a city), and a convolutional neural network (CNN) that looks at the raw picture, resized to 128 by 128 pixels and trained for 10 epochs.",
       },
       {
         label: "What we found",
