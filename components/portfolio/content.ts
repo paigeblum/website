@@ -514,7 +514,6 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: "Open the interactive version", href: "/portfolio/faces-in-the-mountains.html" },
       { label: "MIT's Faces in Things dataset", href: "https://github.com/mhamilton723/FacesInThings" },
     ],
   },
