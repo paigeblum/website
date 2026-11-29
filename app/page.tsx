@@ -1,21 +1,7 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
-import Radiance from "@/components/Radiance";
-import Art from "@/components/Art";
-
+// The portfolio is the main site. The old homepage sections are still in
+// /components (Hero, About, Projects, Art, Contact) if they are wanted again.
 export default function Home() {
-  return (
-    <main className="min-h-screen">
-      <Hero />
-      <About />
-      <Projects />
-      <Radiance />
-      <Art />
-      <Contact />
-    </main>
-  );
+  redirect("/portfolio");
 }
