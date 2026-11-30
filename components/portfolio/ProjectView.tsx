@@ -39,6 +39,51 @@ function FigureView({ figure }: { figure: Figure }) {
   );
 }
 
+function GalleryRows({ rows }: { rows: Figure[][] }) {
+  return (
+    <div className="pf-gallery">
+      {rows.map((row, i) => (
+        <div key={i} className="pf-gal-row">
+          {row.map((fig) => (
+            <div
+              key={fig.media.src}
+              className="pf-gal-item"
+              style={
+                {
+                  "--ratio": (fig.media.width ?? 1) / (fig.media.height ?? 1),
+                } as React.CSSProperties
+              }
+            >
+              <FigureView figure={fig} />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// The live p5 pieces: Garden, then Radiance.
+function Sketches({ project }: { project: Project }) {
+  return (
+    <>
+      {project.garden && (
+        <div className="pf-radiance">
+          <GardenCanvas />
+          <p className="pf-cap">{project.garden.caption}</p>
+        </div>
+      )}
+
+      {project.radiance && (
+        <div className="pf-radiance">
+          <RadianceCanvas />
+          <p className="pf-cap">{project.radiance.caption}</p>
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function ProjectView({ project }: { project: Project }) {
   const { index, next } = getNeighbors(project.slug);
 
@@ -50,28 +95,19 @@ export default function ProjectView({ project }: { project: Project }) {
 
       {project.hero && <FigureView figure={project.hero} />}
 
-      {project.gallery && (
-        <div className="pf-gallery">
-          {project.gallery.map((row, i) => (
-            <div key={i} className="pf-gal-row">
-              {row.map((fig) => (
-                <div
-                  key={fig.media.src}
-                  className="pf-gal-item"
-                  style={
-                    {
-                      "--ratio":
-                        (fig.media.width ?? 1) / (fig.media.height ?? 1),
-                    } as React.CSSProperties
-                  }
-                >
-                  <FigureView figure={fig} />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+      {project.gallery && !project.sections && (
+        <GalleryRows rows={project.gallery} />
       )}
+
+      {project.sections?.map((sec) => (
+        <section key={sec.id} id={sec.id} className="pf-art-sec">
+          <h2 className="pf-art-h">{sec.label}</h2>
+          {sec.generative && <Sketches project={project} />}
+          {sec.rows && project.gallery && (
+            <GalleryRows rows={sec.rows.map((i) => project.gallery![i]).filter(Boolean)} />
+          )}
+        </section>
+      ))}
 
       {project.rows.length > 0 && <div className="pf-detail-rule" />}
 
@@ -108,19 +144,7 @@ export default function ProjectView({ project }: { project: Project }) {
           </div>
         ))}
 
-      {project.garden && (
-        <div className="pf-radiance">
-          <GardenCanvas />
-          <p className="pf-cap">{project.garden.caption}</p>
-        </div>
-      )}
-
-      {project.radiance && (
-        <div className="pf-radiance">
-          <RadianceCanvas />
-          <p className="pf-cap">{project.radiance.caption}</p>
-        </div>
-      )}
+      {!project.sections && <Sketches project={project} />}
 
       {project.links && (
         <div className="pf-links">

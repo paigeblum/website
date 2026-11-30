@@ -40,6 +40,15 @@ export default function Sidebar() {
                 >
                   {g.label}
                 </Link>
+                {only.sections?.map((sec) => (
+                  <Link
+                    key={sec.id}
+                    href={`/portfolio/${only.slug}#${sec.id}`}
+                    className="pf-item pf-subitem"
+                  >
+                    <span className="pf-item-name">{sec.label}</span>
+                  </Link>
+                ))}
               </div>
             );
           }

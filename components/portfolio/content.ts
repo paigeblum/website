@@ -37,6 +37,9 @@ export type Project = {
   more?: Figure[]; // extra images or clips, shown below the rows
   radiance?: { caption: string }; // shows the live Radiance sketch after `more`
   garden?: { caption: string }; // shows the live Garden sketch, above Radiance
+  // splits the page into titled sections, linked from the sidebar under the project.
+  // `rows` are indexes into `gallery`; `generative` shows the Garden and Radiance sketches.
+  sections?: { id: string; label: string; rows?: number[]; generative?: boolean }[];
   links?: { label: string; href: string }[];
 };
 
@@ -630,9 +633,9 @@ export const projects: Project[] = [
   {
     slug: "art",
     name: "Art",
-    desc: "Watercolor, glass, code",
-    kind: "Watercolor / Stained glass / Generative",
-    lede: "I paint watercolors, make stained glass and glass pendants, and write code that generates art.",
+    desc: "Code, glass, watercolor",
+    kind: "Generative / Glass / Watercolor",
+    lede: "I write code that generates art, make stained glass and glass pendants, and paint watercolors.",
     gallery: [
       [
         {
@@ -744,6 +747,11 @@ export const projects: Project[] = [
           caption: "Lampworked glass, at the torch",
         },
       ],
+    ],
+    sections: [
+      { id: "generative", label: "Generative", generative: true },
+      { id: "glass", label: "Glass", rows: [1, 2, 3, 4] },
+      { id: "watercolor", label: "Watercolor", rows: [0] },
     ],
     rows: [],
     garden: {
