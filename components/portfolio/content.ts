@@ -36,6 +36,7 @@ export type Project = {
   gallery?: Figure[][]; // rows of pictures that share one height; replaces hero, tags and rows
   more?: Figure[]; // extra images or clips, shown below the rows
   radiance?: { caption: string }; // shows the live Radiance sketch after `more`
+  garden?: { caption: string }; // shows the live Garden sketch, above Radiance
   links?: { label: string; href: string }[];
 };
 
@@ -745,6 +746,10 @@ export const projects: Project[] = [
       ],
     ],
     rows: [],
+    garden: {
+      caption:
+        "Garden. Generative art, p5.js, made from data. Every flower is a U.S. weather or climate disaster that cost more than a billion dollars, 447 of them since 1980, blooming in the order they happened. Bigger flowers did more damage, and a red heart means people died. For years the garden grew slowly. Now it can barely hold them. Hover over a flower to see its name. Data from NOAA and Climate Central.",
+    },
     radiance: { caption: "Radiance. Generative art, p5.js. It draws itself, and you can pause or restart it." },
   },
 ];
