@@ -756,7 +756,7 @@ export const projects: Project[] = [
     rows: [],
     garden: {
       caption:
-        "Garden. Generative art, p5.js, made from data. Every flower is a U.S. weather or climate disaster that cost more than a billion dollars, 447 of them since 1980, blooming in the order they happened. Bigger flowers did more damage, and a red heart means people died. For years the garden grew slowly. Now it can barely hold them. Hover over a flower to see its name. Data from NOAA and Climate Central.",
+        "Garden. Generative art, p5.js, made from data. Every flower is a U.S. weather or climate disaster that cost more than a billion dollars, 447 of them since 1980, blooming in the order they happened. Bigger flowers did more damage. For years the garden grew slowly. Now it can barely hold them. Hover over a flower to see its name. Data from NOAA and Climate Central.",
     },
     radiance: { caption: "Radiance. Generative art, p5.js. It draws itself, and you can pause or restart it." },
   },
