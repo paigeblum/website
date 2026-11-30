@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PlayableVideo from "./PlayableVideo";
 import RadianceCanvas from "./RadianceCanvas";
+import GardenCanvas from "./GardenCanvas";
 import { getNeighbors, projects, type Figure, type Project } from "./content";
 
 function FigureView({ figure }: { figure: Figure }) {
@@ -106,6 +107,13 @@ export default function ProjectView({ project }: { project: Project }) {
             </p>
           </div>
         ))}
+
+      {project.garden && (
+        <div className="pf-radiance">
+          <GardenCanvas />
+          <p className="pf-cap">{project.garden.caption}</p>
+        </div>
+      )}
 
       {project.radiance && (
         <div className="pf-radiance">
