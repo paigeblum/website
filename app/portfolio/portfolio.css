@@ -757,3 +757,33 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Art page sections, linked from the sidebar under "Art" */
+.pf-art-sec {
+  margin-top: 56px;
+  scroll-margin-top: 24px;
+}
+.pf-art-sec:first-of-type {
+  margin-top: 40px;
+}
+.pf-art-h {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #141414;
+}
+.pf-art-sec .pf-gallery,
+.pf-art-sec .pf-radiance:first-of-type {
+  margin-top: 20px;
+}
+.pf-subitem {
+  padding: 4px 8px 4px 20px;
+  font-size: 14px;
+  color: #3f3f46;
+}
+@media (max-width: 900px) {
+  .pf-subitem {
+    display: none;
+  }
+}
